@@ -1,0 +1,42 @@
+# Majority Vote Counter (3-Input) using Verilog
+
+## 📌 Overview
+This project implements a 3-input majority voting circuit using Verilog HDL.  
+The output is HIGH (1) when at least two of the three inputs are HIGH, otherwise LOW (0).
+
+## ⚙️ Logic Used
+The Boolean expression for majority voting is:
+
+Y = AB + BC + CA
+
+Where:
+- A, B, C → Inputs  
+- Y → Output  
+
+## 🧠 Working Principle
+- If any two or more inputs are 1 → Output = 1  
+- If less than two inputs are 1 → Output = 0  
+
+### Truth Table:
+
+| A | B | C | Y |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 0 |
+| 0 | 1 | 0 | 0 |
+| 0 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 0 |
+| 1 | 0 | 1 | 1 |
+| 1 | 1 | 0 | 1 |
+| 1 | 1 | 1 | 1 |
+
+## 💻 Verilog Implementation
+```verilog
+module majority_vote(
+    input A, B, C,
+    output Y
+);
+
+assign Y = (A & B) | (B & C) | (A & C);
+
+endmodule
